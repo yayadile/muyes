@@ -14,14 +14,14 @@ import '../theme.dart';
 import '../utils/date_utils.dart';
 import '../widgets/duo_button.dart';
 
-/// Pengaturan (spec §5.6).
+/// Pengaturan.
 ///
 /// - Ekspor data: JSON (backup lengkap, bisa diimpor balik) + CSV (3 file
 ///   buat Excel/Sheets).
 /// - Impor data dari backup JSON (merge — nggak menghapus data lama).
-/// - Mode Puasa / Intermittent Fasting (mengalir ke AI, spec §5.5D).
-/// - Isi / Hapus data contoh (spec §10).
-/// - Hapus semua data: konfirmasi 2x (spec §5.6).
+/// - Mode Puasa / Intermittent Fasting (mengalir ke AI).
+/// - Isi / Hapus data contoh.
+/// - Hapus semua data: konfirmasi 2x.
 /// - Tentang + disclaimer medis.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -83,7 +83,7 @@ class SettingsScreen extends ConsumerWidget {
   }
 }
 
-/// Card toggle Mode Puasa (spec §5.5D + §5.6).
+/// Card toggle Mode Puasa.
 class _FastingCard extends StatelessWidget {
   const _FastingCard({required this.value, required this.onChanged});
 
@@ -302,7 +302,7 @@ class _ImportCardState extends ConsumerState<_ImportCard> {
   }
 }
 
-/// Isi / hapus data contoh (spec §10).
+/// Isi / hapus data contoh.
 class _DemoDataCard extends StatelessWidget {
   const _DemoDataCard({
     required this.seeded,
@@ -340,7 +340,7 @@ class _DemoDataCard extends StatelessWidget {
   }
 }
 
-/// Hapus semua data — konfirmasi 2x (spec §5.6).
+/// Hapus semua data — konfirmasi 2x.
 class _DangerCard extends ConsumerWidget {
   const _DangerCard();
 
@@ -388,7 +388,7 @@ class _DangerCard extends ConsumerWidget {
     );
     if (first != true || !context.mounted) return;
 
-    // Konfirmasi kedua — spec §5.6 minta konfirmasi 2x.
+    // Konfirmasi kedua: butuh 2x konfirmasi biar nggak salah hapus.
     final second = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -417,7 +417,7 @@ class _DangerCard extends ConsumerWidget {
   }
 }
 
-/// Tentang + disclaimer medis (spec §5.6).
+/// Tentang + disclaimer medis.
 class _AboutCard extends StatelessWidget {
   const _AboutCard();
 

@@ -139,7 +139,7 @@ void main() {
       );
       await settle(tester);
 
-      // Header ala mock §8.1 (versi Indonesia): "Hari Ini" + tanggal lengkap.
+      // Header ala mockup (versi Indonesia): "Hari Ini" + tanggal lengkap.
       expect(find.text('Hari Ini'), findsOneWidget);
 
       // 3 tombol besar (urutan: Eek, Makan, Mules).
@@ -175,7 +175,7 @@ void main() {
       // Count semua 0.
       expect(find.text('0'), findsNWidgets(3));
 
-      // Semua baris Terakhir menampilkan "-" (spec §8.1 — bukan "Bla bla").
+      // Semua baris Terakhir menampilkan "-" (bukan "Bla bla").
       expect(find.text('-'), findsNWidgets(3));
 
       // Empty state timeline.
@@ -199,7 +199,7 @@ void main() {
       );
       await settle(tester);
 
-      // Hari ini → "Hari ini, HH:mm" (koreksi user: kata Hari ini/Kemarin).
+      // Hari ini → "Hari ini, HH:mm".
       expect(find.text(formatLastTimeId(eatenAt)), findsOneWidget);
       expect(find.text('Hari ini, 08:05'), findsOneWidget);
     });
@@ -434,7 +434,7 @@ void main() {
     });
   });
 
-  group('InsightsScreen (spec §5.5)', () {
+  group('InsightsScreen', () {
     /// Jendela ekstra tinggi — semua kartu Insights harus ke-render
     /// (ListView lazy, jadi viewport harus cukup besar).
     void useHugeWindow(WidgetTester tester) {
@@ -443,7 +443,7 @@ void main() {
       addTearDown(tester.view.reset);
     }
 
-    /// Pola spec §10: makan pedas 4-5, 6-8 jam kemudian mules + diare.
+    /// Pola yang diuji: makan pedas 4-5, 6-8 jam kemudian mules + diare.
     final now = DateTime(2026, 11, 25, 20);
 
     List<FoodLog> spicySchedule() => [
@@ -490,12 +490,12 @@ void main() {
       );
       await settle(tester);
 
-      // 2 section terpisah (spec §5.5D: pola makan vs pola eek).
+      // 2 section terpisah (pola makan vs pola eek).
       expect(find.text('Pola Makan'), findsOneWidget);
       expect(find.text('Pola Eek'), findsOneWidget);
       expect(find.text('Ringkasan 7 Hari Terakhir'), findsOneWidget);
 
-      // Korelasi pedas (spec §9: minimal 1 korelasi benar dari data dummy).
+      // Korelasi pedas (minimal 1 korelasi benar dari data dummy).
       expect(find.text('Kemungkinan pemicu: Pedas'), findsOneWidget);
       expect(find.textContaining('3 dari 3'), findsWidgets);
       expect(find.textContaining('Keyakinan:'), findsWidgets);
@@ -532,7 +532,7 @@ void main() {
       expect(find.byType(ListTile), findsWidgets);
     });
 
-    testWidgets('darah → kartu alert merah di Pola Eek (spec §9)', (tester) async {
+    testWidgets('darah → kartu alert merah di Pola Eek', (tester) async {
       useHugeWindow(tester);
       await tester.pumpWidget(
         wrapScreenWithData(
@@ -574,7 +574,7 @@ void main() {
       tester,
     ) async {
       useHugeWindow(tester);
-      // 4 hari data makan, tiap hari cuma 1x → warning skip-makan (spec §5.5D).
+      // 4 hari data makan, tiap hari cuma 1x → warning skip-makan.
       await tester.pumpWidget(
         wrapScreenWithData(
           const InsightsScreen(),
@@ -593,7 +593,7 @@ void main() {
     });
   });
 
-  group('HomeScreen — kartu AI (spec §5.3)', () {
+  group('HomeScreen — kartu AI', () {
     testWidgets('"Kata AI Hari Ini" tampil + tap membuka Insights', (
       tester,
     ) async {

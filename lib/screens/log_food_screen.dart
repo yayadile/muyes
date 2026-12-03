@@ -12,11 +12,11 @@ import '../widgets/muyes_icons.dart';
 import '../widgets/spicy_picker.dart';
 import '../widgets/time_field.dart';
 
-/// Form cepat catat makan (spec §5.1). Target <10 detik.
+/// Form cepat catat makan. Target <10 detik.
 class LogFoodScreen extends ConsumerStatefulWidget {
   const LogFoodScreen({super.key, this.existing});
 
-  /// Kalau diisi, form jadi mode edit (spec §5.1 "Edit & hapus log").
+  /// Kalau diisi, form jadi mode edit.
   final FoodLog? existing;
 
   static Route<bool> route({FoodLog? existing}) => MaterialPageRoute(
@@ -38,7 +38,7 @@ class _LogFoodScreenState extends ConsumerState<LogFoodScreen> {
   var _portion = FoodPortion.sedang;
   var _saving = false;
 
-  /// Chip "Makan lagi" — makanan yang sering dimakan (spec §5.1).
+  /// Chip "Makan lagi" — makanan yang sering dimakan.
   List<FoodNameCount> _quickAdds = const [];
 
   bool get _isEditing => widget.existing != null;

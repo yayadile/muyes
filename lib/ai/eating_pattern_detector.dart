@@ -3,7 +3,7 @@ import '../models/insight.dart';
 import '../utils/date_utils.dart';
 import 'ai_types.dart';
 
-/// Deteksi pola makan abnormal dari FoodLog saja (spec §5.5D).
+/// Deteksi pola makan abnormal dari FoodLog saja.
 ///
 /// Baseline "normal" (bukan standar medis, cuma patokan pola):
 /// - 2-4x makan/hari, jeda 3-6 jam
@@ -20,7 +20,7 @@ class EatingPatternDetector {
 
   final MuyesAiInput input;
 
-  /// Jam mulai "jam bangun" buat cek gap makan (spec §5.5D: 06:00-22:00).
+  /// Jam mulai "jam bangun" buat cek gap makan (06:00-22:00).
   static const awakeStart = 6;
   static const awakeEnd = 22;
 
@@ -47,7 +47,7 @@ class EatingPatternDetector {
 
     final insights = <_InsightDraft>[];
 
-    // Rule yang bisa dimatikan Mode Puasa (spec §5.5D).
+    // Rule yang bisa dimatikan Mode Puasa.
     if (!input.fastingMode) {
       insights.addAll(_checkTooFewMeals(days));
       insights.addAll(_checkLongGap(days));

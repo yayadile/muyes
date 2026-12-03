@@ -8,10 +8,10 @@ import '../utils/date_utils.dart';
 import 'muyes_icons.dart';
 import 'streamline_icons.dart';
 
-/// Timeline — gabungan makan + eek + mules, urut waktu (spec §5.3).
+/// Timeline — gabungan makan + eek + mules, urut waktu.
 ///
-/// Ikon pakai aset SVG Muyes: meal.svg / poop.svg / muyes.svg (spec §8.1).
-/// MulesLog tetap beda ikon dari eek (spec §5.2b).
+/// Ikon pakai aset SVG Muyes: meal.svg / poop.svg / muyes.svg.
+/// MulesLog tetap beda ikon dari eek.
 class LogTimeline extends StatelessWidget {
   const LogTimeline({
     super.key,
@@ -170,7 +170,7 @@ class _TimelineTile extends StatelessWidget {
   }
 }
 
-/// Ikon per jenis log dari aset SVG Muyes (spec §8.1) — tanpa emoji.
+/// Ikon per jenis log dari aset SVG Muyes — tanpa emoji.
 class _LeadingIcon extends StatelessWidget {
   const _LeadingIcon({required this.entry});
 

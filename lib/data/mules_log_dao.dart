@@ -1,6 +1,6 @@
 part of 'database.dart';
 
-/// Akses data MulesLog (spec §5.2b).
+/// Akses data MulesLog.
 class MulesLogDao {
   MulesLogDao(this._db);
 
@@ -44,7 +44,7 @@ class MulesLogDao {
   Stream<List<MulesLog>> watchForDay(DateTime day) =>
       watchBetween(startOfDay(day), startOfNextDay(day));
 
-  /// Versi live dari [getLastDays] — bahan analisa AI (spec §5.5: 30 hari).
+  /// Versi live dari [getLastDays] — bahan analisa AI (30 hari).
   Stream<List<MulesLog>> watchLastDays(int days, {DateTime? now}) {
     final end = now ?? DateTime.now();
     return watchBetween(

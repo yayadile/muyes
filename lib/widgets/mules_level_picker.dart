@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import '../models/mules_log.dart';
 import 'streamline_icons.dart';
 
-/// Pilih level mules dengan 4 chip cepat (spec §5.2b).
+/// Pilih level mules dengan 4 chip cepat.
 ///
 /// UI menampilkan kata (Ringan / Sedang / Parah / Nggak mules),
-/// bukan angka 0-5. Ikon muka dari Streamline (bukan emoji — koreksi
-/// user, 26 Nov 2026): 🙂 smile → 😖 sad → 😫 sick.
+/// bukan angka 0-5. Ikon muka dari Streamline (bukan emoji):
+/// 🙂 smile → 😖 sad → 😫 sick.
 class MulesLevelPicker extends StatelessWidget {
   const MulesLevelPicker({
     super.key,

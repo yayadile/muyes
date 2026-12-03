@@ -33,7 +33,7 @@ final insightDaoProvider = Provider<InsightDao>(
   (ref) => InsightDao(ref.watch(appDatabaseProvider)),
 );
 
-/// Hari yang sedang dilihat di Home (spec §5.3 "Hari Ini").
+/// Hari yang sedang dilihat di Home.
 class SelectedDay extends Notifier<DateTime> {
   @override
   DateTime build() => DateTime.now();
@@ -65,7 +65,7 @@ final dayMulesLogsProvider = StreamProvider.autoDispose<List<MulesLog>>((ref) {
   return ref.watch(mulesLogDaoProvider).watchForDay(day);
 });
 
-/// Timeline gabungan satu hari, urut waktu (spec §5.3).
+/// Timeline gabungan satu hari, urut waktu.
 final dayTimelineProvider = Provider.autoDispose<AsyncValue<List<TimelineEntry>>>(
   (ref) {
     final food = ref.watch(dayFoodLogsProvider);
@@ -104,7 +104,7 @@ final allMulesLogsProvider = StreamProvider.autoDispose<List<MulesLog>>(
   (ref) => ref.watch(mulesLogDaoProvider).watchAll(),
 );
 
-/// Bulan yang sedang dilihat di Kalender (spec §5.4).
+/// Bulan yang sedang dilihat di Kalender.
 class CalendarMonth extends Notifier<DateTime> {
   @override
   DateTime build() {
@@ -123,18 +123,18 @@ final calendarMonthProvider = NotifierProvider<CalendarMonth, DateTime>(
   CalendarMonth.new,
 );
 
-// ---- AI lokal (spec §5.5) ----
+// ---- AI lokal ----
 
-/// Rentang data yang dibaca AI: 30 hari terakhir (spec: analisa 7 & 30 hari).
+/// Rentang data yang dibaca AI: 30 hari terakhir (analisa 7 & 30 hari).
 const aiWindowDays = 30;
 
-/// Toggle "Mode Puasa / IF" dari Settings (spec §5.5D), default OFF.
+/// Toggle "Mode Puasa / IF" dari Settings, default OFF.
 final fastingModeProvider = StreamProvider<bool>(
   (ref) =>
       ref.watch(appDatabaseProvider).watchBoolSetting(SettingKeys.fastingMode),
 );
 
-/// Data contoh (spec §10) sedang terpasang? Buat tombol Isi/Hapus di
+/// Data contoh sedang terpasang? Buat tombol Isi/Hapus di
 /// Settings.
 final demoSeededProvider = StreamProvider<bool>(
   (ref) =>
@@ -156,7 +156,7 @@ final aiMulesLogsProvider = StreamProvider<List<MulesLog>>(
   (ref) => ref.watch(mulesLogDaoProvider).watchLastDays(aiWindowDays),
 );
 
-/// Input gabungan buat semua rule AI (spec §5.5).
+/// Input gabungan buat semua rule AI.
 final aiInputProvider = Provider.autoDispose<AsyncValue<MuyesAiInput>>((ref) {
   final food = ref.watch(aiFoodLogsProvider);
   final poop = ref.watch(aiPoopLogsProvider);
@@ -188,7 +188,7 @@ final aiInputProvider = Provider.autoDispose<AsyncValue<MuyesAiInput>>((ref) {
 
 /// Hasil analisa lengkap 7 hari + korelasi 30 hari (halaman Insights).
 ///
-/// Hasilnya langsung disimpan ke tabel `insights` (spec §6) — id insight
+/// Hasilnya langsung disimpan ke tabel `insights` — id insight
 /// deterministik, jadi re-generate tiap ada log baru tidak menumpuk duplikat.
 final aiAnalysisProvider = Provider.autoDispose<AsyncValue<AiAnalysis>>((ref) {
   final dao = ref.read(insightDaoProvider);
@@ -199,22 +199,22 @@ final aiAnalysisProvider = Provider.autoDispose<AsyncValue<AiAnalysis>>((ref) {
   });
 });
 
-/// Ringkasan mingguan terstruktur buat kartu di Insights (spec §5.5C).
+/// Ringkasan mingguan terstruktur buat kartu di Insights.
 final aiWeeklySummaryProvider = Provider.autoDispose<AsyncValue<WeeklySummary>>(
   (ref) => ref.watch(aiInputProvider).whenData((input) => buildWeeklySummary(input)),
 );
 
-/// Status perut hari ini, dari AI (Home, spec §5.3).
+/// Status perut hari ini, dari AI (Home).
 final stomachStatusProvider = Provider.autoDispose<AsyncValue<StomachStatus>>(
   (ref) => ref.watch(aiInputProvider).whenData(stomachStatusForToday),
 );
 
-/// Status makan hari ini, dari AI (Home, spec §5.3).
+/// Status makan hari ini, dari AI (Home).
 final eatingStatusProvider = Provider.autoDispose<AsyncValue<StomachStatus>>(
   (ref) => ref.watch(aiInputProvider).whenData(eatingStatusForToday),
 );
 
-// ---- Statistik (halaman diagram, spec §8.1) ----
+// ---- Statistik (halaman diagram) ----
 
 /// Rentang halaman Statistik: 7 atau 30 hari.
 class StatsRange extends Notifier<int> {

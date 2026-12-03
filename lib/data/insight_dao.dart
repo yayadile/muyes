@@ -1,6 +1,6 @@
 part of 'database.dart';
 
-/// Akses data Insight (spec §5.5 / §6). Di-generate AI, bukan diinput user.
+/// Akses data Insight. Di-generate AI, bukan diinput user.
 class InsightDao {
   InsightDao(this._db);
 

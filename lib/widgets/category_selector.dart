@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/food_log.dart';
 
-/// Chip multi-pilih untuk kategori makanan (spec §5.1).
+/// Chip multi-pilih untuk kategori makanan.
 class CategorySelector extends StatelessWidget {
   const CategorySelector({
     super.key,

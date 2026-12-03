@@ -129,7 +129,7 @@ void main() {
     });
   });
 
-  group('HomeScreen — baris Terakhir (lookback, koreksi 26 Nov 2026)', () {
+  group('HomeScreen — baris Terakhir (lookback)', () {
     testWidgets('lihat hari SEBELUM semua log → baris Terakhir "-" semua', (
       tester,
     ) async {
@@ -194,7 +194,7 @@ void main() {
     });
   });
 
-  group('StatsScreen (spec §8.1)', () {
+  group('StatsScreen', () {
     testWidgets('rentang 7/30, ringkasan, diagram, dan top makanan', (
       tester,
     ) async {

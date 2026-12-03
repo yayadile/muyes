@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart' show listEquals;
 
-/// Satu catatan makan (spec §5.1 / §6).
+/// Satu catatan makan.
 class FoodLog {
   const FoodLog({
     required this.id,
@@ -102,7 +102,7 @@ class FoodLog {
       'FoodLog($id, $foodName, eatenAt: $eatenAt, pedas: $spicyLevel)';
 }
 
-/// Kategori makanan (spec §5.1).
+/// Kategori makanan.
 abstract final class FoodCategories {
   static const nasi = 'Nasi';
   static const mie = 'Mie';
@@ -120,7 +120,7 @@ abstract final class FoodCategories {
   static const junkFood = 'Junk Food';
   static const lainnya = 'Lainnya';
 
-  /// Semua kategori untuk chip picker, urut sesuai spec.
+  /// Semua kategori untuk chip picker, dengan urutan tetap.
   static const all = <String>[
     nasi,
     mie,
@@ -140,7 +140,7 @@ abstract final class FoodCategories {
   ];
 }
 
-/// Porsi makan (spec §5.1).
+/// Porsi makan.
 abstract final class FoodPortion {
   static const kecil = 'Kecil';
   static const sedang = 'Sedang';

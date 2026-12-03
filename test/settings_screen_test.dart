@@ -21,7 +21,7 @@ Future<void> expireSnackBars(WidgetTester tester) async {
 }
 
 void main() {
-  group('SettingsScreen (spec §5.6)', () {
+  group('SettingsScreen', () {
     late AppDatabase db;
 
     setUp(() {
@@ -137,7 +137,7 @@ void main() {
       await expireSnackBars(tester);
     });
 
-    testWidgets('"Hapus semua data" butuh konfirmasi 2x (spec §5.6)', (
+    testWidgets('"Hapus semua data" butuh konfirmasi 2x', (
       tester,
     ) async {
       await pumpSettings(tester);

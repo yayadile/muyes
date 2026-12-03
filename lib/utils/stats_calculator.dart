@@ -1,7 +1,7 @@
 import '../ai/ai_types.dart';
 import 'date_utils.dart';
 
-/// Agregasi data buat halaman Statistik (spec §8.1 stats).
+/// Agregasi data buat halaman Statistik.
 ///
 /// Murni hitung-hitungan dari data yang sudah ada (30 hari terakhir) —
 /// TIDAK pakai trend/ramalan, cuma angka + diagram dari catatan user.

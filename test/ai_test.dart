@@ -80,7 +80,7 @@ MuyesAiInput inputWith({
 }
 
 void main() {
-  group('mergeMulesEpisodes — dedup <30 menit (spec §5.2b)', () {
+  group('mergeMulesEpisodes — dedup <30 menit', () {
     test('MulesLog & PoopLog.painLevel <30 menit = 1 kejadian', () {
       final episodes = mergeMulesEpisodes(
         [mules(DateTime(2026, 11, 25, 10), 3)],
@@ -144,8 +144,8 @@ void main() {
     });
   });
 
-  group('Correlation — makanan → mules/diare (spec §5.5A)', () {
-    // Pola spec §10: makan pedas level 4-5, 6-10 jam lagi mules.
+  group('Correlation — makanan → mules/diare', () {
+    // Pola yang diuji: makan pedas level 4-5, 6-10 jam lagi mules.
     List<FoodLog> spicySchedule() => [
       food(
         DateTime(2026, 11, 20, 12),
@@ -434,7 +434,7 @@ void main() {
     });
   });
 
-  group('AbnormalDetector (spec §5.5B)', () {
+  group('AbnormalDetector', () {
     test('darah → alert merah', () {
       final insights = AbnormalDetector(
         inputWith(
@@ -594,7 +594,7 @@ void main() {
     });
   });
 
-  group('EatingPatternDetector (spec §5.5D)', () {
+  group('EatingPatternDetector', () {
     /// Jadwal normal: 3x makan sehari (08:00, 12:30, 19:00).
     List<FoodLog> normalDays(int count, {DateTime? until}) {
       final end = until ?? DateTime(2026, 11, 25);
@@ -785,7 +785,7 @@ void main() {
     });
   });
 
-  group('WeeklySummary (spec §5.5C)', () {
+  group('WeeklySummary', () {
     test('hitung total, rata-rata, distribusi Bristol, top food', () {
       final input = inputWith(
         foodLogs: [
@@ -894,7 +894,7 @@ void main() {
     });
   });
 
-  group('Status Hari Ini (buat Home, spec §5.3)', () {
+  group('Status Hari Ini (buat Home)', () {
     test('hari kosong → perut aman, belum ada catatan makan', () {
       final input = inputWith();
       expect(stomachStatusForToday(input).level, InsightLevel.info);

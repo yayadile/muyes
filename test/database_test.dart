@@ -79,7 +79,7 @@ void main() {
       expect(log.note, isNull);
     });
 
-    test('categories: 15 kategori sesuai spec §5.1', () {
+    test('categories: 15 kategori', () {
       expect(FoodCategories.all, hasLength(15));
       expect(FoodCategories.all.first, FoodCategories.nasi);
       expect(FoodCategories.all.last, FoodCategories.lainnya);

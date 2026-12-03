@@ -44,7 +44,7 @@ MulesLog demoMules(String id) => MulesLog(
 AppDatabase openTestDb() => AppDatabase(NativeDatabase.memory());
 
 void main() {
-  group('exportBackupJson / parseBackupJson (spec §5.6)', () {
+  group('exportBackupJson / parseBackupJson', () {
     test('round-trip: semua field + null tetap null (bukan 0)', () {
       final json = exportBackupJson(
         food: [demoFood('f1')],
@@ -110,7 +110,7 @@ void main() {
     });
   });
 
-  group('export CSV (spec §9: bisa dibuka di Excel)', () {
+  group('export CSV (bisa dibuka di Excel)', () {
     test('food CSV: header + baris, escaping koma/kutip', () {
       final csv = exportFoodCsv([demoFood('f1')]);
       final lines = csv.split('\r\n');

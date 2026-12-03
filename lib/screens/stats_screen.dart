@@ -10,7 +10,7 @@ import '../widgets/bristol_bar_chart.dart';
 import '../widgets/muyes_chip.dart';
 import '../widgets/muyes_icons.dart';
 
-/// Statistik (spec §8.1) — halaman diagram.
+/// Statistik — halaman diagram.
 ///
 /// Semua angka dari catatan user sendiri: diagram lingkar proporsi
 /// makan/eek/mules, diagram batang bertumpuk per hari, distribusi Bristol,

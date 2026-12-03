@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 
-/// Palet + tema Muyes gaya Duolingo (spec §8.1).
+/// Palet + tema Muyes gaya Duolingo.
 ///
 /// Satu warna utama dominan (orange Muyes). Hijau/kuning/merah HANYA
 /// untuk level waspada, bukan warna utama.
 abstract final class MuyesColors {
-  /// Orange utama — header, bottom nav, border tombol (spec §8.1).
+  /// Orange utama — header, bottom nav, border tombol.
   static const primary = Color(0xFFFFA63D);
 
-  /// Orange lebih gelap — bottom shadow 3D tombol (spec §8.1).
+  /// Orange lebih gelap — bottom shadow 3D tombol.
   static const primaryDark = Color(0xFFE08A1E);
 
   /// Orange terang — aksen lembut.
   static const primaryLight = Color(0xFFFFC46B);
 
-  /// Cream — background bawah / body (spec §8.1).
+  /// Cream — background bawah / body.
   static const cream = Color(0xFFFFF6E8);
 
   /// Kartu putih.
@@ -29,10 +29,10 @@ abstract final class MuyesColors {
   static const red = Color(0xFFC0392B);
 }
 
-/// Font rounded playful untuk judul (spec §8.1).
+/// Font rounded playful untuk judul.
 const kHeadingFont = 'Fredoka';
 
-/// Font body rounded untuk isi (spec §8.1).
+/// Font body rounded untuk isi.
 const kBodyFont = 'Nunito';
 
 /// Tema global app — semua screen pakai ini.
@@ -163,7 +163,7 @@ ThemeData buildMuyesTheme() {
   );
 }
 
-/// Style judul header — putih bold untuk di atas orange (spec §8.1).
+/// Style judul header — putih bold untuk di atas orange.
 TextStyle headerHeadingStyle({double size = 32}) => TextStyle(
   fontFamily: kHeadingFont,
   fontSize: size,

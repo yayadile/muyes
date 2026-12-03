@@ -1,4 +1,4 @@
-/// Satu kejadian mules (spec §5.2b / §6).
+/// Satu kejadian mules.
 ///
 /// Mules sering terjadi TANPA eek, jadi lognya terpisah dari [PoopLog].
 class MulesLog {
@@ -64,7 +64,7 @@ class MulesLog {
       'MulesLog($id, feltAt: $feltAt, level: ${MulesLevel.labelFor(painLevel)})';
 }
 
-/// Mapping chip level mules di UI (spec §5.2b).
+/// Mapping chip level mules di UI.
 ///
 /// Simpan angka di DB, tampilkan kata di UI. Jangan tampilkan angka 0-5 ke user.
 abstract final class MulesLevel {

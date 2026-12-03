@@ -1,6 +1,6 @@
 part of 'database.dart';
 
-/// Akses data FoodLog (spec §5.1).
+/// Akses data FoodLog.
 class FoodLogDao {
   FoodLogDao(this._db);
 
@@ -44,7 +44,7 @@ class FoodLogDao {
   Stream<List<FoodLog>> watchForDay(DateTime day) =>
       watchBetween(startOfDay(day), startOfNextDay(day));
 
-  /// Versi live dari [getLastDays] — bahan analisa AI (spec §5.5: 30 hari).
+  /// Versi live dari [getLastDays] — bahan analisa AI (30 hari).
   Stream<List<FoodLog>> watchLastDays(int days, {DateTime? now}) {
     final end = now ?? DateTime.now();
     return watchBetween(
@@ -85,7 +85,7 @@ class FoodLogDao {
   }
 
   /// Nama makanan unik + jumlah kemunculan, terbanyak dulu.
-  /// Dipakai chip "Makan lagi" di form (spec §5.1).
+  /// Dipakai chip "Makan lagi" di form.
   Future<List<FoodNameCount>> topFoodNames({int limit = 10}) async {
     final name = _db.foodLogs.foodName;
     final count = name.count();
@@ -105,7 +105,7 @@ class FoodLogDao {
         .toList(growable: false);
   }
 
-  /// Cari berdasarkan kata kunci di nama makanan / catatan / minuman (spec §5.4).
+  /// Cari berdasarkan kata kunci di nama makanan / catatan / minuman.
   Future<List<FoodLog>> search(String keyword) async {
     final pattern = '%${keyword.trim()}%';
     final rows =

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart' show listEquals;
 
-/// Hasil analisa AI lokal (spec §5.5 / §6). Di-generate, bukan diinput user.
+/// Hasil analisa AI lokal. Di-generate, bukan diinput user.
 class Insight {
   const Insight({
     required this.id,
@@ -89,7 +89,7 @@ class Insight {
   String toString() => 'Insight($id, $type/$level, "$title")';
 }
 
-/// Jenis insight (spec §6).
+/// Jenis insight.
 abstract final class InsightType {
   static const correlation = 'correlation';
   static const abnormal = 'abnormal';
@@ -97,14 +97,14 @@ abstract final class InsightType {
   static const weeklySummary = 'weekly_summary';
 }
 
-/// Level insight (spec §6). Hijau/kuning/merah hanya untuk level waspada.
+/// Level insight. Hijau/kuning/merah hanya untuk level waspada.
 abstract final class InsightLevel {
   static const info = 'info';
   static const warning = 'warning';
   static const alert = 'alert';
 }
 
-/// Confidence insight (spec §5.5A) — jujur, berdasarkan jumlah sampel.
+/// Confidence insight — jujur, berdasarkan jumlah sampel.
 abstract final class InsightConfidence {
   static const rendah = 'Rendah';
   static const sedang = 'Sedang';

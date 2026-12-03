@@ -1,4 +1,4 @@
-/// Satu catatan eek (spec §5.2 / §6).
+/// Satu catatan eek.
 ///
 /// Hanya [poopedAt] yang wajib — Bristol dan semua detail lain boleh kosong.
 /// `null` berarti "tidak diisi", BUKAN 0 / normal / "tidak ada".
@@ -24,7 +24,7 @@ class PoopLog {
   /// Waktu eek. WAJIB — satu-satunya field wajib.
   final DateTime poopedAt;
 
-  /// Skala Bristol 1-7 (spec §5.2). null = tidak diisi.
+  /// Skala Bristol 1-7. null = tidak diisi.
   final int? bristol;
 
   /// Warna, isi dari [PoopColors.all]. null = tidak diisi.
@@ -122,7 +122,7 @@ class PoopLog {
       'PoopLog($id, poopedAt: $poopedAt, bristol: ${bristol ?? '-'})';
 }
 
-/// Warna eek (spec §5.2).
+/// Warna eek.
 abstract final class PoopColors {
   static const coklat = 'Coklat';
   static const kuning = 'Kuning';
@@ -134,7 +134,7 @@ abstract final class PoopColors {
   static const all = <String>[coklat, kuning, hijau, hitam, merah, pucat];
 }
 
-/// Durasi eek (spec §5.2).
+/// Durasi eek.
 abstract final class PoopDurations {
   static const kurang5 = '<5 mnt';
   static const lima15 = '5-15 mnt';

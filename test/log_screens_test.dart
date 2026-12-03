@@ -41,7 +41,7 @@ void main() {
   setUp(() => db = AppDatabase(NativeDatabase.memory()));
   tearDown(() => db.close());
 
-  group('LogPoopScreen (spec §5.2 — waktu doang harus bisa)', () {
+  group('LogPoopScreen (waktu doang harus bisa)', () {
     testWidgets('Simpan langsung aktif & tersimpan dengan hanya waktu', (
       tester,
     ) async {
@@ -111,7 +111,7 @@ void main() {
     });
   });
 
-  group('LogMulesScreen (spec §5.2b — 2 tap)', () {
+  group('LogMulesScreen (2 tap)', () {
     testWidgets('pilih Parah → Simpan = 2 tap, level 5 tersimpan', (
       tester,
     ) async {
@@ -164,7 +164,7 @@ void main() {
     });
   });
 
-  group('LogFoodScreen (spec §5.1)', () {
+  group('LogFoodScreen', () {
     testWidgets('Simpan nonaktif tanpa nama, aktif setelah isi nama', (
       tester,
     ) async {

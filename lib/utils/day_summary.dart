@@ -1,10 +1,10 @@
 import '../models/poop_log.dart';
 import '../models/timeline_entry.dart';
 
-/// Status harian untuk dot kalender (spec §5.4).
+/// Status harian untuk dot kalender.
 ///
-/// PROVISIONAL: aturan ringan per-hari untuk Phase 3.
-/// Phase 4 (`lib/ai/abnormal_detector.dart`) bakal jadi sumber utama
+/// Aturan ringan per-hari.
+/// `lib/ai/abnormal_detector.dart` bakal jadi sumber utama
 /// (termasuk pola lintas-hari seperti "diare 2 hari berturut-turut").
 enum DayStatus { normal, waspada, abnormal }
 
@@ -44,8 +44,8 @@ DayStatus? computeDayStatus(List<TimelineEntry> entries) {
 
 /// Kejadian mules: MulesLog dengan level > 0, atau PoopLog painLevel >= 3.
 ///
-/// CATATAN: ini versi mentah per-hari. Merge + dedup <30 menit (spec §5.2b)
-/// dilakukan di analyzer Phase 4.
+/// CATATAN: ini versi mentah per-hari. Merge + dedup <30 menit
+/// dilakukan di analyzer.
 bool _isMulesEvent(TimelineEntry entry) {
   final mules = entry.mules;
   if (mules != null) return mules.painLevel > 0;

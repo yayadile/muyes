@@ -52,15 +52,15 @@ String formatDateId(DateTime dt) =>
 /// Nama hari singkat, mis. "Sen" — buat label diagram Statistik.
 String weekdayShortId(DateTime dt) => _dayNames[dt.weekday - 1];
 
-/// Tanggal lengkap Bahasa Indonesia, mis. "25 Nov 2026" (spec §8.1).
+/// Tanggal lengkap Bahasa Indonesia, mis. "25 Nov 2026".
 String formatFullDateId(DateTime dt) =>
     '${dt.day} ${_monthNames[dt.month - 1]} ${dt.year}';
 
-/// Tanggal lengkap + jam, mis. "25 Nov 2026, 19:56" (spec §8.1 stats).
+/// Tanggal lengkap + jam, mis. "25 Nov 2026, 19:56".
 String formatFullDateTimeId(DateTime dt) =>
     '${formatFullDateId(dt)}, ${formatTimeId(dt)}';
 
-/// Format relatif untuk baris "Terakhir ..." di Home (koreksi user, 25 Nov 2026):
+/// Format relatif untuk baris "Terakhir ..." di Home:
 /// hari ini → "Hari ini, 19:56"; kemarin → "Kemarin, 19:56";
 /// lebih lama dari kemarin → tanggal lengkap "23 Nov 2026, 19:56".
 String formatLastTimeId(DateTime dt, {DateTime? now}) {

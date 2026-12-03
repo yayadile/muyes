@@ -15,7 +15,7 @@ part 'insight_dao.dart';
 part 'mules_log_dao.dart';
 part 'poop_log_dao.dart';
 
-/// Kunci setting yang dipakai app (spec §5.6).
+/// Kunci setting yang dipakai app.
 abstract final class SettingKeys {
   /// Toggle "Mode Puasa / Intermittent Fasting" (default OFF).
   static const fastingMode = 'fasting_mode';
@@ -29,7 +29,7 @@ abstract final class SettingKeys {
   /// Sudah pernah lihat penjelasan Bristol saat pertama kali log eek.
   static const seenBristolIntro = 'seen_bristol_intro';
 
-  /// Data contoh (seed §10) sedang terpasang — buat tombol
+  /// Data contoh sedang terpasang — buat tombol
   /// "Hapus data contoh" di Settings.
   static const demoSeeded = 'demo_seeded';
 }
@@ -49,7 +49,7 @@ class JsonStringListConverter extends TypeConverter<List<String>, String> {
   String toSql(List<String> value) => jsonEncode(value);
 }
 
-/// Tabel FoodLog (spec §6).
+/// Tabel FoodLog.
 @DataClassName('FoodLogRow')
 class FoodLogs extends Table {
   TextColumn get id => text()();
@@ -68,7 +68,7 @@ class FoodLogs extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-/// Tabel PoopLog (spec §6). Hanya `poopedAt` yang wajib, sisanya nullable.
+/// Tabel PoopLog. Hanya `poopedAt` yang wajib, sisanya nullable.
 @DataClassName('PoopLogRow')
 class PoopLogs extends Table {
   TextColumn get id => text()();
@@ -88,7 +88,7 @@ class PoopLogs extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-/// Tabel MulesLog — mules tanpa eek (spec §5.2b / §6).
+/// Tabel MulesLog — mules tanpa eek.
 @DataClassName('MulesLogRow')
 class MulesLogs extends Table {
   TextColumn get id => text()();
@@ -102,7 +102,7 @@ class MulesLogs extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-/// Tabel Insight — hasil analisa AI lokal (spec §6), di-generate bukan diinput.
+/// Tabel Insight — hasil analisa AI lokal, di-generate bukan diinput.
 @DataClassName('InsightRow')
 class Insights extends Table {
   TextColumn get id => text()();
@@ -169,7 +169,7 @@ class AppDatabase extends _$AppDatabase {
       setSetting(key, value.toString());
 
   /// Versi live [getBoolSetting] — dipakai toggle yang mengalir ke AI,
-  /// mis. Mode Puasa (spec §5.5D).
+  /// mis. Mode Puasa.
   Stream<bool> watchBoolSetting(String key, {bool defaultValue = false}) {
     return (select(appSettings)..where((t) => t.key.equals(key)))
         .watchSingleOrNull()
@@ -183,7 +183,7 @@ class AppDatabase extends _$AppDatabase {
   // ---- Bulk operations ----
 
   /// Hapus semua log + insight yang di-generate, tapi setting tetap. Dipakai
-  /// tombol "Hapus semua data" (spec §5.6).
+  /// tombol "Hapus semua data".
   Future<void> deleteAllLogs() => transaction(() async {
     await delete(insights).go();
     await delete(foodLogs).go();
@@ -191,7 +191,7 @@ class AppDatabase extends _$AppDatabase {
     await delete(mulesLogs).go();
   });
 
-  /// Jumlah baris per tabel — buat cek cepat dari layar (placeholder Phase 1)
+  /// Jumlah baris per tabel — buat cek cepat dari layar
   /// dan kepakai juga buat validasi export.
   Future<Map<String, int>> tableCounts() async {
     Future<int> countOf(TableInfo table) async {

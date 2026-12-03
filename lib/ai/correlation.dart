@@ -4,7 +4,7 @@ import '../models/food_log.dart';
 import '../models/insight.dart';
 import 'ai_types.dart';
 
-/// Pemicu yang dilacak (spec §5.5A).
+/// Pemicu yang dilacak.
 abstract final class TriggerKind {
   static const pedas = 'Pedas';
   static const santan = 'Santan';
@@ -27,7 +27,7 @@ abstract final class TriggerKind {
   ];
 }
 
-/// Hasil satu korelasi pemicu → mules/diare dengan statistik 2x2 (spec §5.5A).
+/// Hasil satu korelasi pemicu → mules/diare dengan statistik 2x2.
 ///
 /// Di-versi 2x2 dua sisi dihitung, biar nggak cuma "berapa kejadian yang ada
 /// pemicunya" — angka itu menyesatkan kalau pemicunya sering dimakan:
@@ -39,7 +39,7 @@ abstract final class TriggerKind {
 ///
 /// Rate dihaluskan Laplace smoothing (+1/+2) biar sampel kecil nggak bikin
 /// angka ekstrem, dan confidence dihitung dari batas bawah interval Wilson —
-/// bukan threshold mentah (spec: jujur, jangan sok yakin).
+/// bukan threshold mentah (jujur, jangan sok yakin).
 class CorrelationResult {
   const CorrelationResult({
     required this.trigger,
@@ -74,7 +74,7 @@ class CorrelationResult {
   /// Dari makanan lain itu, berapa yang diikuti kejadian bermasalah.
   final int otherExposureHits;
 
-  /// Id FoodLog + log kejadian pendukung (spec: "Kenapa AI bilang ini?").
+  /// Id FoodLog + log kejadian pendukung ("Kenapa AI bilang ini?").
   final List<String> evidenceLogIds;
 
   final int periodDays;
@@ -173,7 +173,7 @@ double wilsonLowerBound(int successes, int total, {double z = 1.96}) {
 /// Cari korelasi kuat untuk rentang [days] hari.
 ///
 /// Gate tampil (lebih ketat dari versi lama):
-///  - minimal 2 kejadian mules/diare kena pemicu ini (spec §5.5A), dan
+///  - minimal 2 kejadian mules/diare kena pemicu ini, dan
 ///  - rate pemicu (Laplace) harus lebih tinggi dari rate makanan lain
 ///    (lift > 1) — pemicu yang sering dimakan tanpa efek nggak dilaporin.
 ///
@@ -273,7 +273,7 @@ List<CorrelationResult> findCorrelations(
   return results;
 }
 
-/// Kejadian yang jatuh 2-12 jam setelah [eaten] (spec §5.5A).
+/// Kejadian yang jatuh 2-12 jam setelah [eaten].
 List<int> _episodesAfter(DateTime eaten, List<AiMulesEpisode> episodes) {
   const minGap = Duration(hours: 2);
   const maxGap = Duration(hours: 12);

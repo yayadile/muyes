@@ -3,7 +3,7 @@ import '../models/mules_log.dart';
 import '../models/poop_log.dart';
 import '../utils/date_utils.dart';
 
-/// Input untuk semua analisa AI lokal (spec §5.5).
+/// Input untuk semua analisa AI lokal.
 ///
 /// Semua data yang masuk HARUS dari log user sendiri — nggak ada dataset
 /// eksternal, nggak ada network.
@@ -28,7 +28,7 @@ class MuyesAiInput {
   /// Waktu "sekarang" — di-inject biar bisa dites.
   final DateTime now;
 
-  /// Toggle "Mode Puasa / IF" (spec §5.5D). Kalau true, rule skip-makan +
+  /// Toggle "Mode Puasa / IF". Kalau true, rule skip-makan +
   /// gap panjang dimatikan, rule lain tetap jalan.
   final bool fastingMode;
 
@@ -102,7 +102,7 @@ class MuyesAiInput {
 }
 
 /// Satu kejadian mules GABUNGAN — hasil merge MulesLog + PoopLog.painLevel
-/// dengan deduplikasi <30 menit (spec §5.2b).
+/// dengan deduplikasi <30 menit.
 ///
 /// Kalau user nyatet mules di log eek DAN di log mules dalam <30 menit,
 /// itu dihitung SATU kejadian, bukan dua.
@@ -130,12 +130,12 @@ class AiMulesEpisode {
   /// Buat filter "kejadian mules" (level nyeri >= 1).
   bool get isMulesEvent => level >= 1;
 
-  /// Buat filter "kejadian bermasalah" untuk korelasi (spec §5.5A):
+  /// Buat filter "kejadian bermasalah" untuk korelasi:
   /// mules level >= 3 ATAU diare.
   bool get isBadEpisode => level >= 3 || hasDiarrhea;
 }
 
-/// Jendela deduplikasi mules (spec §5.2b: <30 menit = 1 kejadian).
+/// Jendela deduplikasi mules (<30 menit = 1 kejadian).
 const muyesMulesMergeWindow = Duration(minutes: 30);
 
 /// Merge MulesLog + PoopLog jadi daftar kejadian mules ter-dedup.

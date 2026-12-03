@@ -17,12 +17,12 @@ import 'log_mules_screen.dart';
 import 'log_poop_screen.dart';
 import 'stats_screen.dart';
 
-/// Filter daftar riwayat (spec §5.4).
+/// Filter daftar riwayat.
 enum HistoryFilter { semua, makan, eek, mules }
 
-/// Riwayat: list semua log + filter + search makanan (spec §5.4).
+/// Riwayat: list semua log + filter + search makanan.
 ///
-/// Gaya sama dengan Home (spec §8.1): header orange, kartu putih 24dp.
+/// Gaya sama dengan Home: header orange, kartu putih 24dp.
 /// Kalender dibuka dari tombol di header.
 class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key});
@@ -148,7 +148,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         ...mules.map(TimelineEntry.mules),
     ];
 
-    // Search makanan (spec §5.4) — cari di nama, kategori, minuman, catatan.
+    // Search makanan — cari di nama, kategori, minuman, catatan.
     if (_search.isNotEmpty) {
       final needle = _search.toLowerCase();
       entries = entries.where((entry) {

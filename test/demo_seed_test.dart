@@ -12,7 +12,7 @@ import 'package:muyes/models/insight.dart';
 final seedNow = DateTime(2026, 11, 25, 20);
 
 void main() {
-  group('buildDemoSeed (spec §10)', () {
+  group('buildDemoSeed', () {
     final bundle = buildDemoSeed(now: seedNow);
 
     test('jumlah log & prefix demo- & urut waktu & tanpa log masa depan', () {
@@ -55,7 +55,7 @@ void main() {
       now: seedNow,
     );
 
-    test('korelasi pedas benar: "3 dari 4" dalam 7 hari (spec §9)', () {
+    test('korelasi pedas benar: "3 dari 4" dalam 7 hari', () {
       final analysis = MuyesAnalyzer(
         inputOf(bundle),
       ).analyze(days: 7, thirtyDays: true);
@@ -74,7 +74,7 @@ void main() {
       expect(pedas30.body, contains('6 dari 15'));
     });
 
-    test('alert merah: darah + diare berulang (spec §9)', () {
+    test('alert merah: darah + diare berulang', () {
       final analysis = MuyesAnalyzer(
         inputOf(bundle),
       ).analyze(days: 7, thirtyDays: true);
@@ -91,7 +91,7 @@ void main() {
       expect(diare.level, InsightLevel.alert);
     });
 
-    test('warning kuning dari eating pattern detector (spec §9)', () {
+    test('warning kuning dari eating pattern detector', () {
       final analysis = MuyesAnalyzer(
         inputOf(bundle),
       ).analyze(days: 7, thirtyDays: true);
@@ -110,7 +110,7 @@ void main() {
       expect(analysis.dataNote, isNull);
     });
 
-    test('warning konstipasi: belum eek 3 hari (spec §9/§10)', () {
+    test('warning konstipasi: belum eek 3 hari', () {
       final analysis = MuyesAnalyzer(
         inputOf(bundle),
       ).analyze(days: 7, thirtyDays: true);

@@ -6,7 +6,7 @@ import 'screens/home_screen.dart';
 import 'screens/settings_screen.dart';
 import 'theme.dart';
 
-/// Shell utama: Beranda / Riwayat / Pengaturan (spec §8.1).
+/// Shell utama: Beranda / Riwayat / Pengaturan.
 ///
 /// Bottom nav = floating orange pill, 3 ikon putih.
 class MainShell extends ConsumerStatefulWidget {
@@ -39,7 +39,7 @@ class _MainShellState extends ConsumerState<MainShell> {
   }
 }
 
-/// Bottom nav pill — orange #FFA63D, rounded penuh, ikon putih (spec §8.1).
+/// Bottom nav pill — orange #FFA63D, rounded penuh, ikon putih.
 class _NavPill extends StatelessWidget {
   const _NavPill({required this.index, required this.onChanged});
 

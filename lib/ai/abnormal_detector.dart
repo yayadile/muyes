@@ -3,7 +3,7 @@ import '../models/poop_log.dart';
 import '../utils/date_utils.dart';
 import 'ai_types.dart';
 
-/// Deteksi abnormal rule-based (spec §5.5B). Prioritas tinggi.
+/// Deteksi abnormal rule-based. Prioritas tinggi.
 ///
 /// Semua aturan:
 /// | Kondisi | Level |
@@ -287,7 +287,7 @@ class AbnormalDetector {
 
   static bool _isDiarrhea(PoopLog log) => (log.bristol ?? 0) >= 6;
 
-  /// Catatan jujur kalau Bristol jarang diisi (spec §5.5 "Aturan AI").
+  /// Catatan jujur kalau Bristol jarang diisi.
   /// Bukan insight medis — cuma ngasih tau analisa jadi terbatas.
   List<_InsightDraft> _checkBristolCoverage(int days) {
     final poopLogs = input.poopSince(days);

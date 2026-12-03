@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme.dart';
 
-/// Tombol 3D ala Duolingo (spec §8.1).
+/// Tombol 3D ala Duolingo.
 ///
 /// Struktur: alas lebih gelap 4dp di bawah muka tombol. Saat ditekan,
 /// muka tombol "turun" menutupi alas — chunky & playful. Dipakai untuk
@@ -24,7 +24,7 @@ class DuoButton extends StatefulWidget {
     this.expand = false,
   });
 
-  /// Tombol utama — orange penuh (tombol Simpan form, spec §8.1).
+  /// Tombol utama — orange penuh (tombol Simpan form).
   const DuoButton.primary({
     super.key,
     required this.onPressed,
@@ -60,7 +60,7 @@ class DuoButton extends StatefulWidget {
   final EdgeInsetsGeometry padding;
   final bool expand;
 
-  /// Kedalaman alas 3D (spec §8.1: 4dp).
+  /// Kedalaman alas 3D (4dp).
   static const shadowDepth = 4.0;
 
   @override

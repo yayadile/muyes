@@ -6,7 +6,7 @@ import '../models/poop_log.dart';
 import '../utils/date_utils.dart';
 import 'database.dart';
 
-/// Seed data contoh untuk testing manual (spec §10).
+/// Seed data contoh untuk testing manual.
 ///
 /// Semua id berprefix [DemoSeed.idPrefix] — tombol "Hapus data contoh"
 /// menghapus HANYA baris ini, data asli user nggak kesentuh.
@@ -14,18 +14,18 @@ import 'database.dart';
 /// Hari 0 = 13 hari lalu, hari 13 = hari ini. Semua log di masa depan
 /// (kalau seed dijalankan pagi) di-skip otomatis.
 ///
-/// Kalibrasi pola biar semua acceptance §9 kepicu:
-/// - Korelasi (spec §5.5A): 6 hari pedas level 4-5 jam 12:30 → mules 3-4 +
+/// Kalibrasi pola biar semua skenario di bawah kepicu:
+/// - Korelasi: 6 hari pedas level 4-5 jam 12:30 → mules 3-4 +
 ///   Bristol 6 jam 19:00-19:25 (6-8 jam kemudian, masuk jendela 2-12 jam).
 ///   Dalam 7 hari terakhir: "Pedas muncul di 3 dari 4 kejadian" — persis
-///   pola contoh spec. Dalam 30 hari: 6 dari 15.
+///   pola contoh. Dalam 30 hari: 6 dari 15.
 /// - Alert merah: diare 4x Bristol 7 dua hari berturut (hari 4-5) +
 ///   1 log hasBlood (hari 9).
 /// - Warning kuning: "belum eek 3 hari" (poop terakhir hari 10),
 ///   "makan 1x sehari 2 hari" (hari 9-10), "ngemil terus 2 hari"
 ///   (hari 11-12, 7 & 6 log), "3x makan berat jam 23:30" (hari 7, 11, 12),
 ///   "kopi 4x" (hari 11), "jam makan lompat-lompat" (variasi jam pertama).
-/// - Dedup mules (spec §5.2b): mules + eek <30 menit = 1 kejadian
+/// - Dedup mules: mules + eek <30 menit = 1 kejadian
 ///   (hari 1, 3, 6, 8, 10).
 /// - Null semantics: 2 log eek cuma diisi waktu (Bristol null) — analisa
 ///   Bristol tetap jalan tanpa nganggap null = normal.
@@ -187,7 +187,7 @@ DemoSeedBundle buildDemoSeed({DateTime? now}) {
     note: note,
   );
 
-  /// Hari pedas (spec §10): siang pedas level 4-5, 6-7 jam kemudian mules
+  /// Hari pedas: siang pedas level 4-5, 6-7 jam kemudian mules
   /// + eek Bristol 6 (dedup <30 menit = 1 kejadian).
   void hariPedas(int day, String makananPedas, int levelPedas, int levelMules) {
     siang(

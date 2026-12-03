@@ -16,10 +16,10 @@ import 'log_food_screen.dart';
 import 'log_mules_screen.dart';
 import 'log_poop_screen.dart';
 
-/// Halaman Insights (spec §5.5) — semua analisa AI lokal.
+/// Halaman Insights — semua analisa AI lokal.
 ///
 /// Struktur: Ringkasan Mingguan (otomatis) di atas, lalu 2 section
-/// TERPISAH sesuai spec: "Pola Makan" (dari FoodLog) dan "Pola Eek"
+/// TERPISAH: "Pola Makan" (dari FoodLog) dan "Pola Eek"
 /// (abnormal + korelasi). Tiap kartu bisa dibuka "Kenapa AI bilang ini?"
 /// untuk lihat data mentahnya.
 class InsightsScreen extends ConsumerWidget {
@@ -109,7 +109,7 @@ class _InsightsBody extends ConsumerWidget {
 
   /// Korelasi 7 & 30 hari buat pemicu yang sama = kartu kembar di UI.
   /// Tampilkan versi 7 hari (paling relevan); versi 30 hari cuma dipakai
-  /// kalau versi 7-harinya nggak lolos syarat minimum (spec §5.5A).
+  /// kalau versi 7-harinya nggak lolos syarat minimum.
   static List<Insight> _dedupeCorrelations(List<Insight> insights) {
     final sevenDayTitles = insights
         .where((i) => i.type == InsightType.correlation && i.periodDays == 7)
@@ -156,7 +156,7 @@ class _InsightsBody extends ConsumerWidget {
     ];
   }
 
-  /// "Kenapa AI bilang ini?" — buka data mentah yang jadi bukti (spec §5.5).
+  /// "Kenapa AI bilang ini?" — buka data mentah yang jadi bukti.
   void _openWhy(BuildContext context, Insight insight) {
     showModalBottomSheet<void>(
       context: context,
@@ -166,7 +166,7 @@ class _InsightsBody extends ConsumerWidget {
   }
 }
 
-/// Kartu jujur kalau data masih sedikit (spec §5.5 "Aturan AI").
+/// Kartu jujur kalau data masih sedikit.
 class _DataNoteCard extends StatelessWidget {
   const _DataNoteCard({required this.note});
 
@@ -259,7 +259,7 @@ class _EmptySectionCard extends StatelessWidget {
   }
 }
 
-/// Kartu ringkasan mingguan terstruktur (spec §5.5C): angka + jam makan,
+/// Kartu ringkasan mingguan terstruktur: angka + jam makan,
 /// bar chart Bristol, makanan sering, 1 insight utama.
 class _WeeklySummaryCard extends StatelessWidget {
   const _WeeklySummaryCard({required this.input, required this.summary});
@@ -447,7 +447,7 @@ class _SummaryLine extends StatelessWidget {
 }
 
 /// Bottom sheet "Kenapa AI bilang ini?" — data mentah yang jadi bukti
-/// (spec §5.5 "Aturan AI"). Log bisa di-tap buat lihat detailnya.
+/// Log bisa di-tap buat lihat detailnya.
 class _WhySheet extends StatelessWidget {
   const _WhySheet({required this.input, required this.insight});
 

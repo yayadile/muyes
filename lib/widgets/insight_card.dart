@@ -4,14 +4,14 @@ import '../models/insight.dart';
 import '../theme.dart';
 import 'log_timeline.dart' show statusColor;
 
-/// Label kata untuk level insight (spec §5.5B): merah/kuning/hijau.
+/// Label kata untuk level insight: merah/kuning/hijau.
 String insightLevelLabel(String level) => switch (level) {
   InsightLevel.alert => 'Perlu perhatian',
   InsightLevel.warning => 'Waspada',
   _ => 'Info',
 };
 
-/// Kartu satu hasil analisa AI lokal (spec §5.5).
+/// Kartu satu hasil analisa AI lokal.
 ///
 /// Termasuk: judul + body Bahasa Indonesia, badge keyakinan (jujur dari
 /// jumlah sampel), dan tombol "Kenapa AI bilang ini?" yang dibuka oleh

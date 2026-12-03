@@ -1,4 +1,4 @@
-/// Deskripsi skala Bristol 1-7 (spec §5.2 / §7).
+/// Deskripsi skala Bristol 1-7.
 ///
 /// Data-only — visual picker-nya ada di `widgets/bristol_picker.dart`.
 class BristolInfo {

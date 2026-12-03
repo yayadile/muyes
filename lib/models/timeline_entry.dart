@@ -14,7 +14,7 @@ extension TimelineKindLabel on TimelineKind {
   };
 }
 
-/// Satu kejadian timeline gabungan: makan / eek / mules (spec §5.3).
+/// Satu kejadian timeline gabungan: makan / eek / mules.
 class TimelineEntry {
   const TimelineEntry._({
     required this.kind,

@@ -3,10 +3,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../theme.dart';
 
-/// Ikon UI Muyes dari Streamline, pengganti semua emoji (koreksi user,
-/// 26 Nov 2026).
+/// Ikon UI Muyes dari Streamline, pengganti semua emoji.
 ///
-/// Aset SVG di `assets/streamline/` diunduh dari Streamline lewat MCP —
+/// Aset SVG di `assets/streamline/` diunduh dari Streamline —
 /// keluarga Phosphor (open-source, rounded, gratis penuh) set `phosphor-fill`.
 /// Satu keluarga untuk semua ikon biar gaya konsisten di seluruh app.
 ///

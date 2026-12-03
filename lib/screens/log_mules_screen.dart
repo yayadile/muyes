@@ -10,7 +10,7 @@ import '../widgets/mules_level_picker.dart';
 import '../widgets/muyes_icons.dart';
 import '../widgets/time_field.dart';
 
-/// Form mini catat mules (spec §5.2b). Target: 2 tap → Simpan.
+/// Form mini catat mules. Target: 2 tap → Simpan.
 class LogMulesScreen extends ConsumerStatefulWidget {
   const LogMulesScreen({super.key, this.existing});
 
@@ -123,7 +123,7 @@ class _LogMulesScreenState extends ConsumerState<LogMulesScreen> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: DuoButton.primary(
-            // Pilih level → Simpan. 2 tap, kelar (spec §5.2b).
+            // Pilih level → Simpan. 2 tap, kelar.
             onPressed: _canSave ? _save : null,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,

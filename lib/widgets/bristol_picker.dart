@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../utils/bristol_info.dart';
 
-/// Picker Bristol visual 1-7 (spec §5.2 / §8).
+/// Picker Bristol visual 1-7.
 ///
 /// Wajib ada bentuk + deskripsi, bukan dropdown angka. Tetap opsional:
 /// tap pilihan yang sama dua kali untuk membatalkan (kembali kosong).

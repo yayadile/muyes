@@ -14,7 +14,7 @@ import 'log_mules_screen.dart';
 import 'log_poop_screen.dart';
 
 /// Kalender bulanan: dot per tanggal (hijau/kuning/merah) + detail hari
-/// kalau di-tap (spec §5.4). Gaya sama dengan Home (spec §8.1).
+/// kalau di-tap. Gaya sama dengan Home.
 class CalendarScreen extends ConsumerWidget {
   const CalendarScreen({super.key});
 

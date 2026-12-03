@@ -13,7 +13,7 @@ class FoodFrequency {
   final int count;
 }
 
-/// Ringkasan mingguan otomatis (spec §5.5C).
+/// Ringkasan mingguan otomatis.
 ///
 /// Isi: total + rata-rata makan/eek, jam makan rata-rata + keteraturan,
 /// distribusi Bristol, makanan paling sering + pemicu, dan 1 insight utama.
@@ -53,7 +53,7 @@ class WeeklySummary {
   /// Makanan paling sering (terbanyak dulu), maks 5.
   final List<FoodFrequency> topFoods;
 
-  /// Pemicu yang paling sering muncul bareng mules (spec §5.5C).
+  /// Pemicu yang paling sering muncul bareng mules.
   final CorrelationResult? topTrigger;
 
   final int daysWithData;
@@ -96,7 +96,7 @@ WeeklySummary buildWeeklySummary(MuyesAiInput input, {int days = 7}) {
     spread = (max - min) / 60.0;
   }
 
-  // Distribusi Bristol — cuma yang keisi (spec: jangan anggap kosong = 0).
+  // Distribusi Bristol — cuma yang keisi (jangan anggap kosong = 0).
   final bristolDistribution = <int, int>{};
   for (final log in poop) {
     final bristol = log.bristol;
@@ -226,7 +226,7 @@ String _level(WeeklySummary summary, int days) {
   return diarrhea >= 3 ? InsightLevel.warning : InsightLevel.info;
 }
 
-/// Satu kalimat paling penting minggu ini (spec §5.5C) — dipakai halaman
+/// Satu kalimat paling penting minggu ini — dipakai halaman
 /// Insights di kartu Ringkasan Mingguan.
 String? mainInsightLine(
   MuyesAiInput input,

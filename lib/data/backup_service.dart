@@ -6,7 +6,7 @@ import '../models/poop_log.dart';
 import '../utils/date_utils.dart';
 import 'database.dart';
 
-/// Backup JSON punya penanda app + versi format (spec §5.6).
+/// Backup JSON punya penanda app + versi format.
 /// Import cuma nerima file yang dikenali — bukan file sembarangan.
 const backupAppId = 'muyes';
 const backupVersion = 1;

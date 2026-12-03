@@ -6,7 +6,6 @@ import '../utils/date_utils.dart';
 /// Baris waktu yang bisa di-tap untuk ubah tanggal/jam.
 ///
 /// Dipakai di semua form log. Default-nya "sekarang", tapi selalu bisa diedit
-/// (spec §5.1 / §5.2 / §5.2b).
 class TimeField extends StatelessWidget {
   const TimeField({
     super.key,

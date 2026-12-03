@@ -1,6 +1,6 @@
 part of 'database.dart';
 
-/// Akses data PoopLog (spec §5.2). Hanya [poopedAt] yang wajib.
+/// Akses data PoopLog. Hanya [poopedAt] yang wajib.
 class PoopLogDao {
   PoopLogDao(this._db);
 
@@ -44,7 +44,7 @@ class PoopLogDao {
   Stream<List<PoopLog>> watchForDay(DateTime day) =>
       watchBetween(startOfDay(day), startOfNextDay(day));
 
-  /// Versi live dari [getLastDays] — bahan analisa AI (spec §5.5: 30 hari).
+  /// Versi live dari [getLastDays] — bahan analisa AI (30 hari).
   Stream<List<PoopLog>> watchLastDays(int days, {DateTime? now}) {
     final end = now ?? DateTime.now();
     return watchBetween(
@@ -85,7 +85,7 @@ class PoopLogDao {
   }
 
   /// Berapa banyak log eek yang Bristol-nya kosong (0..7 scale) — dipakai AI
-  /// untuk pesan jujur "insight terbatas karena Bristol jarang diisi" (spec §5.5).
+  /// untuk pesan jujur "insight terbatas karena Bristol jarang diisi".
   Future<int> countWithoutBristol() async {
     final expr = _db.poopLogs.id.count();
     final query = _db.selectOnly(_db.poopLogs)

@@ -6,8 +6,8 @@ import '../theme.dart';
 /// Bar chart distribusi Bristol (cuma yang keisi) — dipakai halaman
 /// Insights (ringkasan mingguan) dan Statistik.
 ///
-/// Kalau tidak ada yang diisi → kalimat jujur, bukan chart kosong (spec
-/// §5.5: jangan anggap kosong = normal). Warna batang: hijau (3-5 normal),
+/// Kalau tidak ada yang diisi → kalimat jujur, bukan chart kosong
+/// (jangan anggap kosong = normal). Warna batang: hijau (3-5 normal),
 /// kuning (1-2 / 6-7 — perlu diperhatikan).
 class BristolBarChart extends StatelessWidget {
   const BristolBarChart({

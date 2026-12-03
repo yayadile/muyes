@@ -19,17 +19,17 @@ class AiAnalysis {
   /// Semua insight (pola makan + pola eek + ringkasan mingguan + korelasi).
   final List<Insight> insights;
 
-  /// Insight pola makan (section `Pola Makan`, spec §5.5D).
+  /// Insight pola makan (section `Pola Makan`).
   final List<Insight> patternInsights;
 
   /// Insight eek: abnormal + korelasi (section `Pola Eek`).
   final List<Insight> poopInsights;
 
-  /// Catatan kalau data masih sedikit (spec §5.5 "Kalau data kurang").
+  /// Catatan kalau data masih sedikit.
   final String? dataNote;
 }
 
-/// Orchestrator semua rule AI lokal (spec §7).
+/// Orchestrator semua rule AI lokal.
 ///
 /// Local-first: rule-based + statistik sederhana dari log user sendiri.
 /// Nggak ada ML, nggak ada LLM, nggak ada internet.
@@ -38,10 +38,10 @@ class MuyesAnalyzer {
 
   final MuyesAiInput input;
 
-  /// Minimal hari data biar insight penuh muncul (spec: 3-5 hari).
+  /// Minimal hari data biar insight penuh muncul (3-5 hari).
   static const minDays = 3;
 
-  /// Minimal log eek biar insight eek muncul (spec: <5 log eek → pesan).
+  /// Minimal log eek biar insight eek muncul (<5 log eek → pesan).
   static const minPoopLogs = 5;
 
   /// Jalankan semua rule untuk [days] hari (default 7). [thirtyDays] = true
@@ -75,7 +75,7 @@ class MuyesAnalyzer {
     );
   }
 
-  /// Insight + catatan data buat layar Insights (spec §5.5): kalau data
+  /// Insight + catatan data buat layar Insights: kalau data
   /// kurang dari 3 hari / <5 log eek, bilang jujur.
   String? _dataNote(int days) {
     final daysCount = input.daysWithAnyLog(days);
@@ -105,7 +105,7 @@ class MuyesAnalyzer {
   );
 }
 
-// ---- Status Home hari ini (spec §5.3: "dari AI") ----
+// ---- Status Home hari ini ----
 
 /// Status perut hari ini — dari AI lokal.
 class StomachStatus {
@@ -117,14 +117,13 @@ class StomachStatus {
 
   /// `info` / `warning` / `alert` — pakai warna yang sama dengan insight.
   /// UI memetakan level ini ke ikon Streamline (jempol hijau / warning /
-  /// danger) lewat `slStatusIcon` — bukan emoji lagi (koreksi user,
-  /// 26 Nov 2026).
+  /// danger) lewat `slStatusIcon` — bukan emoji lagi.
   final String level;
   final String title;
   final String detail;
 }
 
-/// Hitung status perut hari ini dari log hari itu (spec §5.3).
+/// Hitung status perut hari ini dari log hari itu.
 StomachStatus stomachStatusForToday(MuyesAiInput input) {
   final today = startOfDay(input.now);
   final tomorrow = startOfNextDay(input.now);
@@ -199,7 +198,7 @@ StomachStatus stomachStatusForToday(MuyesAiInput input) {
   );
 }
 
-/// Status makan hari ini — dari AI lokal (spec §5.3).
+/// Status makan hari ini — dari AI lokal.
 StomachStatus eatingStatusForToday(MuyesAiInput input) {
   final today = startOfDay(input.now);
   final tomorrow = startOfNextDay(input.now);

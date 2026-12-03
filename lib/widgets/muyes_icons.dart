@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-/// Ikon custom Muyes — aset SVG asli di `assets/icons/` (spec §8.1).
+/// Ikon custom Muyes — aset SVG asli di `assets/icons/`.
 ///
 /// Jangan ganti dengan emoji / ikon Material: ikon ini bagian dari
 /// identitas visual app (poop coklat bermata, muka meal, lingkaran
@@ -22,8 +22,7 @@ extension MuyesIconAsset on MuyesIcon {
   };
 }
 
-/// Widget ikon SVG dari aset. Ukuran default 48dp (spec §8.1 — ikon
-/// tombol Home 48dp).
+/// Widget ikon SVG dari aset. Ukuran default 48dp (ikon tombol Home 48dp).
 class MuyesIconView extends StatelessWidget {
   const MuyesIconView(this.icon, {super.key, this.size = 48});
 

@@ -12,7 +12,7 @@ import '../widgets/muyes_icons.dart';
 import '../widgets/streamline_icons.dart';
 import '../widgets/time_field.dart';
 
-/// Form cepat catat eek (spec §5.2).
+/// Form cepat catat eek.
 ///
 /// Aturan inti: cuma `poopedAt` yang wajib. Tombol Simpan harus aktif
 /// walau Bristol dan semua detail kosong. Target: buka → Simpan = <5 detik.
@@ -20,7 +20,7 @@ import '../widgets/time_field.dart';
 class LogPoopScreen extends ConsumerStatefulWidget {
   const LogPoopScreen({super.key, this.existing});
 
-  /// Kalau diisi, form jadi mode edit (spec §5.2 "Edit & hapus log").
+  /// Kalau diisi, form jadi mode edit.
   final PoopLog? existing;
 
   static Route<bool> route({PoopLog? existing}) => MaterialPageRoute(
@@ -45,7 +45,7 @@ class _LogPoopScreenState extends ConsumerState<LogPoopScreen> {
   var _detailsOpen = false;
   var _saving = false;
 
-  /// Penjelasan Bristol saat pertama kali buka form eek (spec §8).
+  /// Penjelasan Bristol saat pertama kali buka form eek.
   var _showBristolIntro = false;
 
   bool get _isEditing => widget.existing != null;
@@ -125,7 +125,7 @@ class _LogPoopScreenState extends ConsumerState<LogPoopScreen> {
     );
 
     // Cuma butuh 1 insert — field kosong tersimpan sebagai NULL,
-    // bukan 0 / normal (spec §5.5).
+    // bukan 0 / normal.
     await ref.read(poopLogDaoProvider).upsert(log);
     if (!mounted) return;
     Navigator.of(context).pop(true);
@@ -212,7 +212,7 @@ class _LogPoopScreenState extends ConsumerState<LogPoopScreen> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: DuoButton.primary(
-            // Selalu aktif — waktu udah keisi otomatis (spec §5.2).
+            // Selalu aktif — waktu udah keisi otomatis.
             onPressed: _saving ? null : _save,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,

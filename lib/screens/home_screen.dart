@@ -16,7 +16,7 @@ import 'log_food_screen.dart';
 import 'log_mules_screen.dart';
 import 'log_poop_screen.dart';
 
-/// Home / Hari Ini (spec §5.3 + mock §8.1).
+/// Home / Hari Ini.
 ///
 /// Header orange "Hari Ini" + tanggal → kartu stats (count + terakhir) →
 /// kartu aksi (+ Eek / + Makan / + Mules) → kartu "Kata AI Hari Ini" →
@@ -52,7 +52,7 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-/// Header orange: "Hari Ini" + tanggal lengkap putih bold (spec §8.1).
+/// Header orange: "Hari Ini" + tanggal lengkap putih bold.
 class _HomeHeader extends ConsumerWidget {
   const _HomeHeader({required this.day, required this.isToday});
 
@@ -153,8 +153,8 @@ class _HomeBody extends ConsumerWidget {
   /// Tanggal yang sedang dilihat (dari [selectedDayProvider]).
   final DateTime day;
 
-  /// Status AI cuma relevan buat hari ini (spec §5.3 "Status perut/makan
-  /// hari ini") — kalau lagi lihat hari lain, jangan tampilkan.
+  /// Status AI cuma relevan buat hari ini — kalau lagi lihat hari lain,
+  /// jangan tampilkan.
   final bool showAiStatus;
 
   @override
@@ -164,7 +164,7 @@ class _HomeBody extends ConsumerWidget {
     final mulesCount = entries.where((e) => e.mules != null).length;
 
     // Baris "Terakhir ..." itu dashboard: cari catatan terbaru SAMPAI
-    // tanggal yang dilihat (koreksi user, 26 Nov 2026) — jadi tetap kebaca
+    // tanggal yang dilihat — jadi tetap kebaca
     // walau pindah ke hari yang kosong. Kalau ganti tanggal → spesifik
     // sampai tanggal itu.
     final end = startOfNextDay(day);
@@ -294,7 +294,7 @@ class _HomeBody extends ConsumerWidget {
   }
 }
 
-/// Kartu stats (spec §8.1): 3 ikon + count hari ini dari DB,
+/// Kartu stats: 3 ikon + count hari ini dari DB,
 /// lalu baris Terakhir Makan / Terakhir Eek / Terakhir Mules — waktu
 /// asli atau "-".
 class _StatsCard extends StatelessWidget {
@@ -402,7 +402,7 @@ class _StatCount extends StatelessWidget {
 
 /// Baris "Terakhir Makan | Hari ini, 19:56" — pakai kata Hari ini/Kemarin
 /// untuk rentang hari ini/kemarin, tanggal lengkap kalau lebih lama
-/// (koreksi user 25 Nov 2026). "-" kalau belum ada log — bukan data palsu.
+/// "-" kalau belum ada log — bukan data palsu.
 class _LastRow extends StatelessWidget {
   const _LastRow({required this.label, required this.time});
 
@@ -438,7 +438,7 @@ class _LastRow extends StatelessWidget {
   }
 }
 
-/// Kartu aksi (spec §8.1): judul + divider orange tipis +
+/// Kartu aksi: judul + divider orange tipis +
 /// 3 tombol + Eek / + Makan / + Mules (ikon SVG di atas, label di bawah).
 class _ActionCard extends StatelessWidget {
   const _ActionCard();
@@ -542,9 +542,9 @@ class _QuickButton extends StatelessWidget {
   }
 }
 
-/// Kartu "Kata AI Hari Ini" (spec §5.3): status perut + status makan dari
+/// Kartu "Kata AI Hari Ini": status perut + status makan dari
 /// AI lokal, plus akses ke halaman Insights. Warna status hijau/kuning/merah
-/// cuma dipakai untuk level waspada (spec §8.1).
+/// cuma dipakai untuk level waspada.
 class _AiStatusCard extends ConsumerWidget {
   const _AiStatusCard();
 
