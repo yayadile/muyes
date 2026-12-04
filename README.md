@@ -1,34 +1,34 @@
 # Muyes
 
-Muyes — tracker makan, eek, dan mules. Local-first, no account, no cloud.
+Muyes — a tracker for meals, poop, and stomach cramps. Local-first, no account, no cloud.
 
-> Makan apa, eek gimana, perut bilang apa.
+> What you eat, how you poop, what your gut says.
 
-Muyes adalah aplikasi personal untuk mencatat makan, buang air besar, dan mules, lalu melihat polanya dari data sendiri. Log bisa selesai dalam hitungan detik, dan aplikasi akan memberi tahu kalau ada pemicu yang berulang — misalnya mules terus setelah makan pedas — atau kalau pola makan dan pola eek mulai tidak teratur.
+Muyes is a personal app for logging meals, bowel movements, and cramps, then spotting patterns in your own data. A log takes seconds, and the app flags recurring triggers — for example, cramps that keep following spicy food — or when your eating and bowel patterns start to look irregular.
 
-Semua data tersimpan lokal di perangkat. Tanpa akun, tanpa backend, tanpa internet.
+All data stays local on the device. No account, no backend, no internet.
 
 ## Features
 
-- **Log Makan** — waktu (default sekarang, bisa diedit), nama makanan, kategori (boleh banyak), level pedas 0–5, porsi Kecil / Sedang / Besar, minuman dan catatan opsional. Ada quick-add "Makan lagi" untuk makanan yang sering dimakan.
-- **Log Eek** — hanya waktu yang wajib. Bentuk eek (Bristol 1–7) direkomendasikan tapi opsional, warna, urgensi, mules, darah, lendir, durasi, dan catatan ada di balik "Tambah detail".
-- **Log Mules** — log terpisah karena mules sering terjadi tanpa eek. Waktu + level Ringan / Sedang / Parah, 2 tap.
-- **Home / Hari Ini** — ringkasan hari ini (jumlah + jam terakhir makan / eek / mules), 3 tombol cepat, insight hari ini, dan timeline hari ini.
-- **History & Kalender** — semua log dengan filter, kalender bulanan dengan dot hijau / kuning / merah per tanggal.
-- **Insights** — 2 section terpisah: Pola Makan dan Pola Eek. Setiap insight menampilkan bukti ("Kenapa ini muncul?") dan confidence Rendah / Sedang / Tinggi.
-- **Stats** — grafik frekuensi dan distribusi Bristol.
-- **Settings** — export / import CSV / JSON, hapus semua data, toggle Mode Puasa / Intermittent Fasting, reminder opsional, dan data contoh 14 hari untuk testing.
+- **Log Meal** — time (defaults to now, editable), food name, categories (multi-select), spicy level 0–5, portion Small / Medium / Large, plus optional drink and note. Quick-add ("Eat again") for foods you eat often.
+- **Log Poop** — only time is required. Stool form (Bristol 1–7) is recommended but optional; color, urgency, cramps, blood, mucus, duration, and notes live under "Add details".
+- **Log Cramps** — a separate log, because cramps often happen without pooping. Time + level Mild / Moderate / Severe, 2 taps.
+- **Home / Today** — today's summary (counts + last meal / poop / cramp time), 3 quick buttons, today's insight, and today's timeline.
+- **History & Calendar** — all logs with filters, plus a monthly calendar with green / yellow / red dots per day.
+- **Insights** — two separate sections: Eating Patterns and Bowel Patterns. Every insight shows its evidence ("Why did this show up?") and confidence Low / Medium / High.
+- **Stats** — frequency charts and Bristol distribution.
+- **Settings** — export / import CSV / JSON, delete all data, Fasting / Intermittent Fasting mode toggle, optional reminders, and 14 days of sample data for testing.
 
-## Pattern analysis (bukan LLM)
+## Pattern analysis (not an LLM)
 
-Tidak ada model ML, tidak ada LLM, tidak ada API key, dan tidak ada dataset eksternal. Semua analisa adalah rule-based murni di Dart, dihitung dari log pengguna sendiri:
+No ML model, no LLM, no API key, and no external dataset. All analysis is pure rule-based Dart, computed from the user's own logs:
 
-- **Korelasi makanan → mules / diare** — cari FoodLog dalam 2–12 jam sebelum kejadian mules atau diare, tampilkan hanya jika muncul minimal 2x.
-- **Deteksi abnormal** — diare berulang, ada darah, eek hitam, tidak eek ≥ 3 hari, mules ≥ 4x sehari, Bristol 1–2 terus 3+ hari.
-- **Deteksi pola makan abnormal** — dari FoodLog saja: skip makan, gap > 10 jam, makan berat larut malam, jam makan tidak teratur, porsi besar berulang, kafein berlebih.
-- **Ringkasan mingguan** — total, rata-rata, jam makan rata-rata, dan 1 insight utama.
+- **Food → cramps / diarrhea correlation** — looks for FoodLogs in the 2–12 hours before a cramp or diarrhea event, shown only if it appears at least 2 times.
+- **Abnormality detection** — recurring diarrhea, blood, black stool, no poop for ≥ 3 days, cramps ≥ 4x a day, Bristol 1–2 for 3+ days.
+- **Abnormal eating-pattern detection** — from FoodLogs only: skipped meals, gaps > 10 hours, heavy late-night meals, irregular meal times, repeated large portions, excess caffeine.
+- **Weekly summary** — totals, averages, average meal times, and 1 main insight.
 
-Analisa tahan terhadap data kosong: kalau Bristol tidak diisi, analisa yang butuh Bristol di-skip, bukan dianggap normal. Tidak ada diagnosis penyakit — hanya pola, kemungkinan, dan saran umum.
+The analysis handles missing data: if Bristol is empty, Bristol-based analysis is skipped, not treated as normal. No medical diagnosis — only patterns, likelihoods, and general advice.
 
 ## Tech stack
 
@@ -37,12 +37,12 @@ Analisa tahan terhadap data kosong: kalau Bristol tidak diisi, analisa yang butu
 - Riverpod (`flutter_riverpod`) — state management
 - `fl_chart` — charts
 - `flutter_svg` — custom SVG icons (Poop / Meals / Muyes)
-- `intl`, `uuid`, `path_provider`, `file_selector`, `share_plus` — utilitas dan export / share
-- `flutter_localizations` — lokalisasi (id / en)
+- `intl`, `uuid`, `path_provider`, `file_selector`, `share_plus` — utilities and export / share
+- `flutter_localizations` — localization (id / en)
 
-Dev dependencies: `drift_dev` + `build_runner` (codegen Drift), `flutter_lints`, `flutter_test`.
+Dev dependencies: `drift_dev` + `build_runner` (Drift codegen), `flutter_lints`, `flutter_test`.
 
-Fonts: Fredoka (heading) dan Nunito (body). Gaya UI: Duolingo-style — chunky, flat + thick outline, tombol 3D dengan bottom shadow.
+Fonts: Fredoka (headings) and Nunito (body). UI style: Duolingo-style — chunky, flat + thick outlines, 3D buttons with a bottom shadow.
 
 ## Project structure
 
@@ -75,7 +75,7 @@ test/                  # ai, database, backup, demo_seed, screens, stats, settin
 # 1. Install dependencies
 flutter pub get
 
-# 2. Generate Drift code (kalau mengubah database.dart)
+# 2. Generate Drift code (if you change database.dart)
 dart run build_runner build --delete-conflicting-outputs
 
 # 3. Run
@@ -88,8 +88,8 @@ flutter analyze
 
 ## Privacy
 
-Local-first. Data hanya ada di perangkat pengguna. Tidak ada akun, tidak ada server, tidak ada analytics, tidak ada iklan. Export / import hanya terjadi saat pengguna yang meminta.
+Local-first. Data lives only on the user's device. No account, no server, no analytics, no ads. Export / import only happens when the user asks for it.
 
 ## Status
 
-Personal project, v0.1.0+1. Masih aktif dikembangkan.
+Personal project, v0.1.0+1. Actively developed.
