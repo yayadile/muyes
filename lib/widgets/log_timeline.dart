@@ -170,7 +170,7 @@ class _TimelineTile extends StatelessWidget {
   }
 }
 
-/// Ikon per jenis log dari aset SVG Muyes — tanpa emoji.
+/// Ikon per jenis log dari aset SVG Muyes.
 class _LeadingIcon extends StatelessWidget {
   const _LeadingIcon({required this.entry});
 

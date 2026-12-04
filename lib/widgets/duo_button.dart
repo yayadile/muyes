@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../theme.dart';
 
-/// Tombol 3D ala Duolingo.
+/// Tombol 3D dengan alas lebih gelap.
 ///
 /// Struktur: alas lebih gelap 4dp di bawah muka tombol. Saat ditekan,
-/// muka tombol "turun" menutupi alas — chunky & playful. Dipakai untuk
-/// tombol Simpan + tombol + Eek / + Makan / + Mules.
+/// muka tombol turun menutupi alas. Dipakai untuk tombol Simpan dan
+/// tombol + Eek / + Makan / + Mules.
 ///
 /// Muka tombol adalah [FilledButton] asli, jadi aksesibilitas &
 /// disabled-state standar tetap jalan.

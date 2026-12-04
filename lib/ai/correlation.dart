@@ -172,7 +172,7 @@ double wilsonLowerBound(int successes, int total, {double z = 1.96}) {
 
 /// Cari korelasi kuat untuk rentang [days] hari.
 ///
-/// Gate tampil (lebih ketat dari versi lama):
+/// Gate tampil:
 ///  - minimal 2 kejadian mules/diare kena pemicu ini, dan
 ///  - rate pemicu (Laplace) harus lebih tinggi dari rate makanan lain
 ///    (lift > 1) — pemicu yang sering dimakan tanpa efek nggak dilaporin.

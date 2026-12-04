@@ -116,8 +116,7 @@ class StomachStatus {
   });
 
   /// `info` / `warning` / `alert` — pakai warna yang sama dengan insight.
-  /// UI memetakan level ini ke ikon Streamline (jempol hijau / warning /
-  /// danger) lewat `slStatusIcon` — bukan emoji lagi.
+  /// UI memetakan level ini ke ikon Streamline lewat `slStatusIcon`.
   final String level;
   final String title;
   final String detail;

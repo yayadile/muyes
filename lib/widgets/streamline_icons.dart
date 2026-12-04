@@ -3,20 +3,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../theme.dart';
 
-/// Ikon UI Muyes dari Streamline, pengganti semua emoji.
+/// Ikon UI Muyes dari Streamline.
 ///
 /// Aset SVG di `assets/streamline/` diunduh dari Streamline —
 /// keluarga Phosphor (open-source, rounded, gratis penuh) set `phosphor-fill`.
-/// Satu keluarga untuk semua ikon biar gaya konsisten di seluruh app.
-///
-/// Pemetaan lama → baru:
-///  - 🤖 robot (kartu "Kata AI Hari Ini")
-///  - 🟢 perut aman → jempol hijau [thumbsUp]
-///  - 🟡 waspada → [warning]; 🔴 bahaya → [danger]
-///  - 🌶️ pedas → [chili]; 🙂😖😫 mules → [smile]/[sad]/[sick]
-///  - 🌱 mulai nyatat → [sprout]; 📋 ringkasan → [clipboard]
-///  - 🕐 jam → [clock]; 🍽️ makanan → [plate]; ⚡ pemicu → [bolt]
-///  - ℹ️ info → [info]; 🎉 apresiasi → [celebrate]
+/// Satu keluarga untuk semua ikon agar gaya konsisten di seluruh app.
 enum SlIcon {
   robot,
   thumbsUp,

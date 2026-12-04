@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../theme.dart';
 
-/// Chip filter gaya Duolingo — putih, border orange saat tidak aktif,
-/// orange penuh saat dipilih. Dipakai Riwayat + Statistik.
+/// Chip filter — putih, border orange saat tidak aktif, orange penuh
+/// saat dipilih. Dipakai Riwayat dan Statistik.
 class MuyesChip extends StatelessWidget {
   const MuyesChip({
     super.key,

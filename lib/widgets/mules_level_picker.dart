@@ -6,8 +6,7 @@ import 'streamline_icons.dart';
 /// Pilih level mules dengan 4 chip cepat.
 ///
 /// UI menampilkan kata (Ringan / Sedang / Parah / Nggak mules),
-/// bukan angka 0-5. Ikon muka dari Streamline (bukan emoji):
-/// 🙂 smile → 😖 sad → 😫 sick.
+/// bukan angka 0-5. Ikon wajah dari Streamline: smile, sad, sick.
 class MulesLevelPicker extends StatelessWidget {
   const MulesLevelPicker({
     super.key,

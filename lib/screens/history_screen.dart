@@ -247,5 +247,5 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   }
 }
 
-/// Chip filter gaya Duolingo — pakai [MuyesChip] (widget bersama di
+/// Chip filter — pakai [MuyesChip] (widget bersama di
 /// `widgets/muyes_chip.dart`).

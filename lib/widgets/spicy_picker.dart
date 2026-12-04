@@ -4,8 +4,7 @@ import 'streamline_icons.dart';
 
 /// Pilih level pedas 0-5. 0 = tidak pedas.
 ///
-/// Ikon cabe dari Streamline (bukan emoji 🌶️ lagi), diwarnai merah biar
-/// kebaca sebagai "pedas".
+/// Ikon cabai dari Streamline, diwarnai merah untuk menandai level pedas.
 class SpicyPicker extends StatelessWidget {
   const SpicyPicker({super.key, required this.value, required this.onChanged});
 

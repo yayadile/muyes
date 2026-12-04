@@ -320,7 +320,7 @@ class _DemoDataCard extends StatelessWidget {
       icon: Icons.science_rounded,
       title: 'Data Contoh',
       description:
-          '14 hari data dummy lengkap (pedas → mules, diare, makan larut '
+          '14 hari data contoh lengkap (pedas → mules, diare, makan larut '
           'malam, dll) buat coba semua analisa AI. Data asli kamu nggak '
           'kesentuh.',
       children: [

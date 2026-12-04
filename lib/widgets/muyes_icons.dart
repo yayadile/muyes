@@ -3,9 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 /// Ikon custom Muyes — aset SVG asli di `assets/icons/`.
 ///
-/// Jangan ganti dengan emoji / ikon Material: ikon ini bagian dari
-/// identitas visual app (poop coklat bermata, muka meal, lingkaran
-/// hijau zigzag muyes).
+/// Ikon ini bagian dari identitas visual app (poop coklat bermata,
+/// muka meal, lingkaran hijau zigzag muyes).
 enum MuyesIcon { meal, poop, muyes }
 
 extension MuyesIconAsset on MuyesIcon {

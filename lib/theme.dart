@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Palet + tema Muyes gaya Duolingo.
+/// Palet dan tema Muyes.
 ///
 /// Satu warna utama dominan (orange Muyes). Hijau/kuning/merah HANYA
 /// untuk level waspada, bukan warna utama.
@@ -29,10 +29,10 @@ abstract final class MuyesColors {
   static const red = Color(0xFFC0392B);
 }
 
-/// Font rounded playful untuk judul.
+/// Font judul.
 const kHeadingFont = 'Fredoka';
 
-/// Font body rounded untuk isi.
+/// Font isi.
 const kBodyFont = 'Nunito';
 
 /// Tema global app — semua screen pakai ini.
